@@ -1,0 +1,11 @@
+The owner's customer list as a customer
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> GET /api/admin/customers   (signed in)
+< 403 {"error":"Only the studio owner can open this"}
+
+The app's own log:
+{"at":"2026-12-23T05:03:40.981Z","event":"owner page refused","ip":"127.0.0.1","customer":1}

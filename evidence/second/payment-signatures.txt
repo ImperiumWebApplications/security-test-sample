@@ -1,0 +1,55 @@
+Payment messages that are signed wrongly, changed, old or for too little money
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":183,"status":"unpaid","amount_cents":1600}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=2b970e7390a4aa27dfa65cff59a60e92213c82b284588a75c397e230576c6dc5
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=45ed3466d5401d1f4b52563b93816e5ff4656cc4277bd512760a96400f885e71
+> {"event":"payment.succeeded","bookingId":182,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1797998621,v1=c26af9363ff35fdd04a6f59f2f4ec96d526b1cf55c844bb87173e917ed75addf
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798005821,v1=916329c03ab4233c34d13520800601c21a1686ecf844e27ab544da0f3d0b0932
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=c26af9363ff35fdd04a6f59f2f4ec96d526b1cf55c844bb87173e917ed75addf
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=45ed3466d5401d1f4b52563b93816e5f
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=42180eddcd80c96f8d92b9ab12b092bcf3ff5c9ba01537a0f53e828f436dbbaf
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1}
+< 200 {"received":true}
+
+> POST /api/webhooks/payment   (signed out)
+> x-payment-signature: t=1798002221,v1=45ed3466d5401d1f4b52563b93816e5ff4656cc4277bd512760a96400f885e71
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 200 {"received":true}
+
+The app's own log:
+{"at":"2026-12-23T05:03:41.187Z","event":"payment message refused","ip":"127.0.0.1","reason":"wrong signature"}
+{"at":"2026-12-23T05:03:41.189Z","event":"payment message refused","ip":"127.0.0.1","reason":"wrong signature"}
+{"at":"2026-12-23T05:03:41.190Z","event":"payment message refused","ip":"127.0.0.1","reason":"too old"}
+{"at":"2026-12-23T05:03:41.191Z","event":"payment message refused","ip":"127.0.0.1","reason":"too old"}

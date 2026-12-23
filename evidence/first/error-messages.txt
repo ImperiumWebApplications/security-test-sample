@@ -1,0 +1,39 @@
+What mistakes and broken requests give away
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"992bac…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":
+< 500 {"error":"Unexpected end of JSON input","stack":"SyntaxError: Unexpected end of JSON input\n at JSON.parse (<anonymous>)\n at parse (<app folder>/node_modules/body-parser/lib/types/json.js:93:21)\n at <app folder>/node_modules/body-parser/lib/read.js:194:18\n at AsyncResource.runInAsyncScope (node:async_hooks:213:14)\n at invokeCallback (<app folder>/node_modules/raw-body/index.js:238:16)\n at don…
+
+> POST /api/sign-in   (signed out)
+< 500 {"error":"Cannot destructure property 'email' of 'req.body' as it is undefined.","stack":"TypeError: Cannot destructure property 'email' of 'req.body' as it is undefined.\n at <app folder>/first/server.js:20:13\n at Layer.handleRequest (<app folder>/node_modules/router/lib/layer.js:169:33)\n at next (<app folder>/node_modules/router/lib/route.js:163:13)\n at Route.dispatch (<app folder>/node_modul…
+
+> GET /api/bookings/abc   (signed in)
+< 500 {"error":"invalid input syntax for type integer: \"abc\"","stack":"error: invalid input syntax for type integer: \"abc\"\n at de.Oe (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:18305)\n at de.et (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:15690)\n at de.parse (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:14364)\n a…
+
+> GET /api/bookings/99999999999   (signed in)
+< 500 {"error":"value \"99999999999\" is out of range for type integer","stack":"error: value \"99999999999\" is out of range for type integer\n at de.Oe (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:18305)\n at de.et (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:15690)\n at de.parse (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB…
+
+> GET /api/bookings/%00   (signed in)
+< 500 {"error":"invalid byte sequence for encoding \"UTF8\": 0x00","stack":"error: invalid byte sequence for encoding \"UTF8\": 0x00\n at de.Oe (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:18305)\n at de.et (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:15690)\n at de.parse (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:1436…
+
+> GET /api/bookings/%E0%A4%A   (signed in)
+< 500 {"error":"Failed to decode param '%E0%A4%A'","stack":"URIError: Failed to decode param '%E0%A4%A'\n at decodeURIComponent (<anonymous>)\n at decodeParam (<app folder>/node_modules/router/lib/layer.js:332:12)\n at Array.match (<app folder>/node_modules/path-to-regexp/dist/index.js:244:32)\n at Layer.match (<app folder>/node_modules/router/lib/layer.js:301:31)\n at next (<app folder>/node_modules/ro…
+
+> POST /api/bookings   (signed in)
+> {}
+< 500 {"error":"Cannot read properties of undefined (reading 'id')","stack":"TypeError: Cannot read properties of undefined (reading 'id')\n at <app folder>/first/server.js:42:108\n at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"}
+
+> POST /api/bookings   (signed in)
+> {"classId":[1]}
+< 201 {"id":183,"customer_id":1,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:39.345Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":9999}
+< 500 {"error":"Cannot read properties of undefined (reading 'id')","stack":"TypeError: Cannot read properties of undefined (reading 'id')\n at <app folder>/first/server.js:42:108\n at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"}
+
+> POST /api/webhooks/payment   (signed out)
+< 500 {"error":"Cannot read properties of undefined (reading 'event')","stack":"TypeError: Cannot read properties of undefined (reading 'event')\n at <app folder>/first/server.js:65:18\n at Layer.handleRequest (<app folder>/node_modules/router/lib/layer.js:169:33)\n at next (<app folder>/node_modules/router/lib/route.js:163:13)\n at Route.dispatch (<app folder>/node_modules/router/lib/route.js:123:3)\n …

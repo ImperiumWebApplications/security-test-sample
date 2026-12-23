@@ -1,0 +1,43 @@
+Eight customers book the last place at the same moment
+
+> POST /api/sign-in   (signed out)
+> {"email":"lena.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"1818db…","name":"Lena Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"tomas.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"006722…","name":"Tomas Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"priya.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"38599d…","name":"Priya Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"jonas.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"f51531…","name":"Jonas Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"ines.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"2b67e7…","name":"Ines Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"caleb.keller@example.com","password":"demo-pass-1"}
+< 200 {"token":"d87a7b…","name":"Caleb Keller","role":"customer"}
+
+… 6 more requests of this kind …
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":187,"customer_id":107,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.400Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":188,"customer_id":108,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.401Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":189,"customer_id":109,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.401Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":190,"customer_id":110,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.401Z"}

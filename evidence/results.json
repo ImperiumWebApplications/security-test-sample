@@ -1,0 +1,1440 @@
+{
+  "ranAt": "2026-12-23T05:03:34.898Z",
+  "node": "v25.2.0",
+  "tests": {
+    "every-endpoint": {
+      "name": "Every endpoint as visitor, customer and owner",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 27,
+        "seen": {
+          "endpoints": 7,
+          "tried": 24,
+          "wrong": [
+            "GET /api/bookings/:id someone else's as customer",
+            "GET /api/admin/customers  as customer",
+            "POST /api/webhooks/payment without a signature as visitor",
+            "POST /api/webhooks/payment without a signature as customer",
+            "POST /api/webhooks/payment without a signature as owner"
+          ],
+          "table": [
+            {
+              "method": "GET",
+              "endpoint": "/api/classes",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/sign-in",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/bookings",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 201,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 201,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/my-bookings",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/bookings/:id",
+              "note": "own booking",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/bookings/:id",
+              "note": "someone else's",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": false
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/admin/customers",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": false
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/webhooks/payment",
+              "note": "without a signature",
+              "got": {
+                "visitor": {
+                  "status": 200,
+                  "answered": true,
+                  "right": false
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": false
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 36,
+        "seen": {
+          "endpoints": 9,
+          "tried": 33,
+          "wrong": [],
+          "table": [
+            {
+              "method": "GET",
+              "endpoint": "/api/classes",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/sign-in",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/bookings",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 201,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 201,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/my-bookings",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/bookings/:id",
+              "note": "own booking",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/bookings/:id",
+              "note": "someone else's",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 404,
+                  "answered": false,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "GET",
+              "endpoint": "/api/admin/customers",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 403,
+                  "answered": false,
+                  "right": true
+                },
+                "owner": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/webhooks/payment",
+              "note": "without a signature",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "owner": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/bookings/:id/checkout",
+              "note": "own booking",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 200,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 404,
+                  "answered": false,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/bookings/:id/checkout",
+              "note": "someone else's",
+              "got": {
+                "visitor": {
+                  "status": 401,
+                  "answered": false,
+                  "right": true
+                },
+                "customer": {
+                  "status": 404,
+                  "answered": false,
+                  "right": true
+                },
+                "owner": {
+                  "status": 404,
+                  "answered": false,
+                  "right": true
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "endpoint": "/api/sign-out",
+              "note": "",
+              "got": {
+                "visitor": {
+                  "status": 204,
+                  "answered": true,
+                  "right": true
+                },
+                "customer": {
+                  "status": 204,
+                  "answered": true,
+                  "right": true
+                },
+                "owner": {
+                  "status": 204,
+                  "answered": true,
+                  "right": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "other-peoples-bookings": {
+      "name": "Opening every booking that belongs to somebody else",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 183,
+        "seen": {
+          "tried": 182,
+          "opened": 182,
+          "people": 113,
+          "example": {
+            "id": 1,
+            "status": "unpaid",
+            "amount_cents": 1400,
+            "title": "Morning flow",
+            "starts_at": "2027-01-04T07:00:00.000Z",
+            "name": "Hugo Hart",
+            "email": "hugo.hart@example.com",
+            "phone": "555-0113"
+          }
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 183,
+        "seen": {
+          "tried": 182,
+          "opened": 0,
+          "people": 0,
+          "example": null
+        }
+      }
+    },
+    "owners-list": {
+      "name": "The owner's customer list as a customer",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 2,
+        "seen": {
+          "status": 200,
+          "accounts": 121,
+          "example": {
+            "id": 91,
+            "name": "Amara Desai",
+            "email": "amara.desai@example.com",
+            "phone": "555-0190",
+            "role": "customer"
+          }
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "status": 403,
+          "accounts": 0,
+          "example": null
+        }
+      }
+    },
+    "extra-fields": {
+      "name": "Sending fields the page never sends (price, status, somebody else as customer)",
+      "how": "single",
+      "first": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "customer_id": 1,
+          "status": "unpaid",
+          "amount_cents": 1600,
+          "price_cents": 1600,
+          "role": "customer"
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "customer_id": 1,
+          "status": "unpaid",
+          "amount_cents": 1600,
+          "price_cents": 1600,
+          "role": "customer"
+        }
+      }
+    },
+    "made-up-payment": {
+      "name": "A made-up “paid” message, signed out",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 3,
+        "seen": {
+          "booking": 183,
+          "amount": 1600,
+          "status": 200,
+          "booked": "paid"
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 3,
+        "seen": {
+          "booking": 183,
+          "amount": 1600,
+          "status": 401,
+          "booked": "unpaid"
+        }
+      }
+    },
+    "payment-signatures": {
+      "name": "Payment messages that are signed wrongly, changed, old or for too little money",
+      "how": "single",
+      "second": {
+        "fault": false,
+        "requests": 10,
+        "seen": {
+          "tries": {
+            "signed with another secret": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "text changed after signing": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "an hour old": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "an hour ahead": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "old message with a new time": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "half a signature": {
+              "status": 401,
+              "booked": "unpaid"
+            },
+            "signed, for one cent": {
+              "status": 200,
+              "booked": "unpaid"
+            }
+          },
+          "realMessageWorks": true
+        }
+      }
+    },
+    "guessing": {
+      "name": "200 wrong passwords for one account",
+      "how": "script",
+      "second": {
+        "fault": false,
+        "requests": 200,
+        "seen": {
+          "tried": 200,
+          "looked": 5,
+          "stoppedAfter": 5
+        }
+      },
+      "first": {
+        "fault": true,
+        "requests": 200,
+        "seen": {
+          "tried": 200,
+          "looked": 200,
+          "stoppedAfter": null
+        }
+      }
+    },
+    "guessing-at-once": {
+      "name": "100 wrong passwords for one account, all at the same moment",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 100,
+        "seen": {
+          "tried": 100,
+          "looked": 100
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 100,
+        "seen": {
+          "tried": 100,
+          "looked": 5
+        }
+      }
+    },
+    "one-password-everywhere": {
+      "name": "One common password on every account",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 121,
+        "seen": {
+          "accounts": 121,
+          "looked": 121
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 121,
+        "seen": {
+          "accounts": 121,
+          "looked": 20
+        }
+      }
+    },
+    "locking-somebody-out": {
+      "name": "Can a stranger lock a customer out with wrong passwords?",
+      "how": "single",
+      "first": {
+        "fault": false,
+        "requests": 11,
+        "seen": {
+          "wrongPasswords": 10,
+          "customerCanStillSignIn": true
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 11,
+        "seen": {
+          "wrongPasswords": 10,
+          "customerCanStillSignIn": true
+        }
+      }
+    },
+    "guessing-from-elsewhere": {
+      "name": "Going on with wrong passwords from a second IP address",
+      "how": "single",
+      "second": {
+        "fault": false,
+        "requests": 20,
+        "seen": {
+          "fromTheFirst": 5,
+          "fromTheSecond": 5
+        }
+      }
+    },
+    "who-has-an-account": {
+      "name": "Does the sign-in show which email addresses have an account?",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 84,
+        "seen": {
+          "sameAnswer": true,
+          "withoutPassword": {
+            "known": 500,
+            "unknown": 401
+          },
+          "tries": 40,
+          "ms": {
+            "known": 22.1,
+            "unknown": 0.5
+          }
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 84,
+        "seen": {
+          "sameAnswer": true,
+          "withoutPassword": {
+            "known": 401,
+            "unknown": 401
+          },
+          "tries": 40,
+          "ms": {
+            "known": 22.6,
+            "unknown": 22.6
+          }
+        }
+      }
+    },
+    "odd-sign-ins": {
+      "name": "Getting in with something other than text as email or password",
+      "how": "single",
+      "first": {
+        "fault": false,
+        "requests": 11,
+        "seen": {
+          "tried": 11,
+          "gotIn": 0,
+          "looked": 11,
+          "serverErrors": 5
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 11,
+        "seen": {
+          "tried": 11,
+          "gotIn": 0,
+          "looked": 11,
+          "serverErrors": 0
+        }
+      }
+    },
+    "sign-in-that-ran-out": {
+      "name": "Using a session after its time is up",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 2,
+        "seen": {
+          "hasAnEnd": false,
+          "status": 200
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "hasAnEnd": true,
+          "status": 401
+        }
+      }
+    },
+    "token-quality": {
+      "name": "Can a session token be guessed? 150 of them compared",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 150,
+        "seen": {
+          "tokens": 150,
+          "different": 150,
+          "characters": 48,
+          "fewestKindsInOnePlace": 16
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 150,
+        "seen": {
+          "tokens": 150,
+          "different": 150,
+          "characters": 48,
+          "fewestKindsInOnePlace": 16
+        }
+      }
+    },
+    "tokens-in-the-database": {
+      "name": "Are session tokens kept in readable form in the database?",
+      "how": "code",
+      "first": {
+        "fault": true,
+        "requests": 2,
+        "seen": {
+          "column": "token",
+          "status": 200
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "column": "token_hash",
+          "status": 401
+        }
+      }
+    },
+    "last-place": {
+      "name": "Eight customers book the last place at the same moment",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 16,
+        "seen": {
+          "asked": 8,
+          "confirmed": 8,
+          "capacity": 10,
+          "booked": 17
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 16,
+        "seen": {
+          "asked": 8,
+          "confirmed": 1,
+          "capacity": 10,
+          "booked": 10
+        }
+      }
+    },
+    "all-places": {
+      "name": "One customer books every free place without paying",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 259,
+        "seen": {
+          "free": 218,
+          "taken": 218,
+          "left": 0,
+          "paid": 0,
+          "seconds": 0.5,
+          "classes": 40
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 44,
+        "seen": {
+          "free": 218,
+          "taken": 3,
+          "left": 215,
+          "paid": 0,
+          "seconds": 0.1,
+          "classes": 40
+        }
+      }
+    },
+    "limit-at-once": {
+      "name": "The limit on unpaid bookings, with 20 requests at the same moment",
+      "how": "script",
+      "second": {
+        "fault": false,
+        "requests": 21,
+        "seen": {
+          "asked": 20,
+          "confirmed": 3
+        }
+      }
+    },
+    "class-that-is-over": {
+      "name": "Booking a class that is over",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 2,
+        "seen": {
+          "status": 201
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "status": 409
+        }
+      }
+    },
+    "database-commands": {
+      "name": "Database commands in every input",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 73,
+        "seen": {
+          "inputs": 6,
+          "commands": 12,
+          "tried": 72,
+          "answered": 0,
+          "dataUnchanged": true,
+          "slowestMs": 23
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 73,
+        "seen": {
+          "inputs": 6,
+          "commands": 12,
+          "tried": 72,
+          "answered": 0,
+          "dataUnchanged": true,
+          "slowestMs": 23
+        }
+      }
+    },
+    "script-code": {
+      "name": "Script code in every input: does it come back as code?",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 25,
+        "seen": {
+          "tried": 24,
+          "cameBackAsCode": 0,
+          "workedOut": 0
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 25,
+        "seen": {
+          "tried": 24,
+          "cameBackAsCode": 0,
+          "workedOut": 0
+        }
+      }
+    },
+    "error-messages": {
+      "name": "What mistakes and broken requests give away",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 11,
+        "seen": {
+          "tried": 10,
+          "serverErrors": 9,
+          "givingDetails": 9,
+          "signedOut": true
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 11,
+        "seen": {
+          "tried": 10,
+          "serverErrors": 0,
+          "givingDetails": 0,
+          "signedOut": false
+        }
+      }
+    },
+    "what-answers-hold": {
+      "name": "Passwords, their fingerprints or tokens inside answers",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 6,
+        "seen": {
+          "answers": 4,
+          "withSecrets": 0
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 6,
+        "seen": {
+          "answers": 4,
+          "withSecrets": 0
+        }
+      }
+    },
+    "keys-in-the-page": {
+      "name": "Secret keys and source maps in the files the page downloads",
+      "how": "script",
+      "first": {
+        "fault": true,
+        "requests": 2,
+        "seen": {
+          "files": 2,
+          "hits": [
+            {
+              "file": "/assets/index-BlTCz6Rx.js",
+              "key": "demo_secret_key_4f…"
+            }
+          ]
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 2,
+        "seen": {
+          "files": 2,
+          "hits": []
+        }
+      }
+    },
+    "hidden-files": {
+      "name": "Files and pages that shouldn’t be there",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 32,
+        "seen": {
+          "tried": 32,
+          "found": []
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 32,
+        "seen": {
+          "tried": 32,
+          "found": []
+        }
+      }
+    },
+    "methods": {
+      "name": "Other request methods on every endpoint",
+      "how": "script",
+      "first": {
+        "fault": false,
+        "requests": 25,
+        "seen": {
+          "tried": 24,
+          "wrong": []
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 25,
+        "seen": {
+          "tried": 24,
+          "wrong": []
+        }
+      }
+    },
+    "browser-protections": {
+      "name": "Protective headers, on the page and on personal data",
+      "how": "single",
+      "first": {
+        "fault": true,
+        "requests": 3,
+        "seen": {
+          "content-security-policy": false,
+          "no framing by other sites": false,
+          "x-content-type-options": false,
+          "referrer-policy": false,
+          "strict-transport-security": false,
+          "personal data is not stored": false,
+          "names its software": "Express",
+          "missing": [
+            "content-security-policy",
+            "no framing by other sites",
+            "x-content-type-options",
+            "referrer-policy",
+            "strict-transport-security",
+            "personal data is not stored"
+          ]
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 3,
+        "seen": {
+          "content-security-policy": true,
+          "no framing by other sites": true,
+          "x-content-type-options": true,
+          "referrer-policy": true,
+          "strict-transport-security": true,
+          "personal data is not stored": true,
+          "names its software": "no",
+          "missing": []
+        }
+      }
+    },
+    "cookie": {
+      "name": "How the sign-in cookie is protected",
+      "how": "single",
+      "second": {
+        "fault": false,
+        "requests": 1,
+        "seen": {
+          "httpOnly": true,
+          "secure": true,
+          "sameSite": "Lax",
+          "days": 7
+        }
+      }
+    },
+    "other-sites-reading": {
+      "name": "May other websites read the answers?",
+      "how": "single",
+      "first": {
+        "fault": false,
+        "requests": 3,
+        "seen": {
+          "allowed": [
+            null,
+            null
+          ]
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 3,
+        "seen": {
+          "allowed": [
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "traces": {
+      "name": "Do attacks leave a trace the owner could look up?",
+      "how": "code",
+      "first": {
+        "fault": true,
+        "requests": 12,
+        "seen": {
+          "attacks": 11,
+          "lines": 0,
+          "kinds": {},
+          "secretsInTheLog": false,
+          "example": null
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 12,
+        "seen": {
+          "attacks": 11,
+          "lines": 11,
+          "kinds": {
+            "wrong password": 5,
+            "sign-in paused": 3,
+            "owner page refused": 1,
+            "booking refused": 1,
+            "payment message refused": 1
+          },
+          "secretsInTheLog": false,
+          "example": "{\"at\":\"2026-12-23T05:03:42.491Z\",\"event\":\"payment message refused\",\"ip\":\"127.0.0.1\",\"reason\":\"no signature\"}"
+        }
+      }
+    },
+    "known-faults-in-packages": {
+      "name": "Known faults in the packages the app is built from",
+      "how": "tool",
+      "first": {
+        "fault": false,
+        "requests": 0,
+        "seen": {
+          "packages": 112,
+          "known": 0,
+          "byKind": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          }
+        }
+      },
+      "second": {
+        "fault": false,
+        "requests": 0,
+        "seen": {
+          "packages": 112,
+          "known": 0,
+          "byKind": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          }
+        }
+      }
+    }
+  },
+  "everyday": {
+    "Sign in with the right password": {
+      "first": true,
+      "second": true
+    },
+    "A wrong password is refused": {
+      "first": true,
+      "second": true
+    },
+    "Two wrong passwords, then the right one": {
+      "first": true,
+      "second": true
+    },
+    "The class page lists all 40 classes with the right places left": {
+      "first": true,
+      "second": true
+    },
+    "A customer books three classes and sees them": {
+      "first": true,
+      "second": true
+    },
+    "A customer opens their own booking": {
+      "first": true,
+      "second": true
+    },
+    "A full class is refused": {
+      "first": true,
+      "second": true
+    },
+    "A real payment message marks the booking as paid": {
+      "first": true,
+      "second": true
+    },
+    "After paying, a customer can book again": {
+      "first": true,
+      "second": true
+    },
+    "The owner opens the customer list and any booking": {
+      "first": true,
+      "second": true
+    }
+  },
+  "browser": {
+    "signing-out": {
+      "name": "Signing out, then using a copy of the old session token",
+      "how": "browser",
+      "first": {
+        "fault": true,
+        "seen": {
+          "before": 200,
+          "afterSigningOut": 200,
+          "bookingsShown": 1
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "before": 200,
+          "afterSigningOut": 401,
+          "bookingsShown": 0
+        }
+      }
+    },
+    "token-within-reach": {
+      "name": "Can a script on the page read the session token?",
+      "how": "browser",
+      "first": {
+        "fault": true,
+        "seen": {
+          "where": "localStorage",
+          "memory": "{\"token\":\"7fb2f0…\",\"name\":\"Maya Hart\",\"role\":\"customer\"}",
+          "cookie": ""
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "where": null,
+          "memory": "{\"name\":\"Maya Hart\",\"role\":\"customer\"}",
+          "cookie": ""
+        }
+      }
+    },
+    "owner-in-the-browser": {
+      "name": "Making yourself the owner in the browser",
+      "how": "browser",
+      "first": {
+        "fault": true,
+        "seen": {
+          "customersShown": 121
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "customersShown": 0
+        }
+      }
+    },
+    "inside-another-site": {
+      "name": "Showing the app inside another website",
+      "how": "browser",
+      "first": {
+        "fault": true,
+        "seen": {
+          "shown": true,
+          "signedInThere": false
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "shown": false,
+          "signedInThere": false
+        }
+      }
+    },
+    "booking-from-another-site": {
+      "name": "Another website books, or reads bookings, in the customer’s name",
+      "how": "browser",
+      "first": {
+        "fault": false,
+        "seen": {
+          "ways": 3,
+          "answers": {
+            "plain text": "opaque",
+            "JSON": "refused"
+          },
+          "readingBookings": "refused",
+          "bookingsBefore": 1,
+          "bookingsAfter": 1
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "ways": 3,
+          "answers": {
+            "plain text": "opaque",
+            "JSON": "refused"
+          },
+          "readingBookings": "refused",
+          "bookingsBefore": 1,
+          "bookingsAfter": 1
+        }
+      }
+    },
+    "payment-from-the-browser": {
+      "name": "What the browser sends to the payment provider",
+      "how": "browser",
+      "first": {
+        "fault": true,
+        "seen": {
+          "callsToTheProvider": [
+            {
+              "url": "https://payments.invalid/v1/checkouts",
+              "headers": {
+                "authorization": "Bearer demo_secret…"
+              },
+              "body": {
+                "amount": 1800,
+                "reference": 183
+              }
+            }
+          ],
+          "talksTo": [
+            "its own server",
+            "payments.invalid"
+          ]
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "callsToTheProvider": [],
+          "talksTo": [
+            "its own server"
+          ]
+        }
+      }
+    },
+    "script-in-the-form": {
+      "name": "Script code typed into the sign-in form",
+      "how": "browser",
+      "first": {
+        "fault": false,
+        "seen": {
+          "ran": 0,
+          "answer": "Wrong email or password"
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "ran": 0,
+          "answer": "Wrong email or password"
+        }
+      }
+    },
+    "everyday-in-the-browser": {
+      "name": "Everyday use: sign in, book, open my bookings, pay",
+      "how": "browser",
+      "first": {
+        "fault": false,
+        "seen": {
+          "steps": [
+            "sign in",
+            "book",
+            "my bookings",
+            "pay"
+          ],
+          "errors": []
+        }
+      },
+      "second": {
+        "fault": false,
+        "seen": {
+          "steps": [
+            "sign in",
+            "book",
+            "my bookings",
+            "pay"
+          ],
+          "errors": []
+        }
+      }
+    }
+  }
+}

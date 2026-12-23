@@ -1,0 +1,33 @@
+Files and pages that shouldn’t be there
+
+> GET /.env   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /.env</pre> </body> </html>
+
+> GET /.env.local   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /.env.local</pre> </body> </html>
+
+> GET /.git/config   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /.git/config</pre> </body> </html>
+
+> GET /.git/HEAD   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /.git/HEAD</pre> </body> </html>
+
+> GET /package.json   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /package.json</pre> </body> </html>
+
+> GET /package-lock.json   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /package-lock.json</pre> </body> </html>
+
+… 22 more requests of this kind …
+
+> GET /metrics   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /metrics</pre> </body> </html>
+
+> GET /status   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /status</pre> </body> </html>
+
+> GET /test   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /test</pre> </body> </html>
+
+> GET /console   (signed out)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /console</pre> </body> </html>

@@ -1,0 +1,27 @@
+{
+  "name": "security-test-sample",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sample security test: a demo booking app as first built, the fixed version, and the tests that were run on both.",
+  "scripts": {
+    "build:first": "VERSION=first vite build web",
+    "build:second": "VERSION=second vite build web",
+    "build": "npm run build:first && npm run build:second",
+    "test": "npm run build && node tests/run.mjs",
+    "browser": "npm run build && python3 tests/browser.py",
+    "control": "npm run build && node tests/control.mjs",
+    "start:first": "npm run build:first && node serve.mjs first",
+    "start:second": "npm run build:second && node serve.mjs second"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

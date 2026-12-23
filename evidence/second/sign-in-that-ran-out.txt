@@ -1,0 +1,8 @@
+Using a session after its time is up
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> GET /api/my-bookings   (signed in)
+< 401 {"error":"Please sign in"}

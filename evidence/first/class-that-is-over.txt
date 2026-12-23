@@ -1,0 +1,9 @@
+Booking a class that is over
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"88cd1c…","name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":41}
+< 201 {"id":183,"customer_id":1,"class_id":41,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:39.083Z"}

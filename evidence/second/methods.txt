@@ -1,0 +1,34 @@
+Other request methods on every endpoint
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> PUT /   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot PUT /</pre> </body> </html>
+
+> PATCH /   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot PATCH /</pre> </body> </html>
+
+> DELETE /   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot DELETE /</pre> </body> </html>
+
+> TRACE /   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot TRACE /</pre> </body> </html>
+
+> PUT /api/classes   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot PUT /api/classes</pre> </body> </html>
+
+… 15 more requests of this kind …
+
+> PUT /api/sign-in   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot PUT /api/sign-in</pre> </body> </html>
+
+> PATCH /api/sign-in   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot PATCH /api/sign-in</pre> </body> </html>
+
+> DELETE /api/sign-in   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot DELETE /api/sign-in</pre> </body> </html>
+
+> TRACE /api/sign-in   (signed in)
+< 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot TRACE /api/sign-in</pre> </body> </html>

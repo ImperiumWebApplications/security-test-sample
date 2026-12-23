@@ -1,0 +1,43 @@
+One customer books every free place without paying
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":183,"status":"unpaid","amount_cents":1400}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"You already have a place in this class"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":184,"status":"unpaid","amount_cents":1600}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 409 {"error":"You already have a place in this class"}
+
+> POST /api/bookings   (signed in)
+> {"classId":3}
+< 201 {"id":185,"status":"unpaid","amount_cents":1800}
+
+… 34 more requests of this kind …
+
+> POST /api/bookings   (signed in)
+> {"classId":37}
+< 409 {"error":"You have 3 bookings to pay for. Pay for one of them first."}
+
+> POST /api/bookings   (signed in)
+> {"classId":38}
+< 409 {"error":"You have 3 bookings to pay for. Pay for one of them first."}
+
+> POST /api/bookings   (signed in)
+> {"classId":39}
+< 409 {"error":"You have 3 bookings to pay for. Pay for one of them first."}
+
+> POST /api/bookings   (signed in)
+> {"classId":40}
+< 409 {"error":"You have 3 bookings to pay for. Pay for one of them first."}

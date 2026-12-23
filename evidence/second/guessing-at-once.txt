@@ -1,0 +1,49 @@
+100 wrong passwords for one account, all at the same moment
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-5"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-6"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-7"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-8"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-9"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-10"}
+< 429 {"error":"Too many wrong passwords. Try again in 15 minutes."}
+
+… 90 more requests of this kind …
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-2"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-0"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-4"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-3"}
+< 401 {"error":"Wrong email or password"}
+
+The app's own log:
+{"at":"2026-12-23T05:03:41.245Z","event":"sign-in paused","ip":"127.0.0.1"}
+{"at":"2026-12-23T05:03:41.245Z","event":"sign-in paused","ip":"127.0.0.1"}
+{"at":"2026-12-23T05:03:41.245Z","event":"sign-in paused","ip":"127.0.0.1"}
+{"at":"2026-12-23T05:03:41.246Z","event":"sign-in paused","ip":"127.0.0.1"}

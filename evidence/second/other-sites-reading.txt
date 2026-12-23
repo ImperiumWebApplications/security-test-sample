@@ -1,0 +1,15 @@
+May other websites read the answers?
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> GET /api/my-bookings   (signed in)
+> Origin: https://other-site.example
+< 200 []
+
+> OPTIONS /api/bookings   (signed out)
+> Origin: https://other-site.example
+> Access-Control-Request-Method: POST
+> Access-Control-Request-Headers: content-type,authorization
+< 200 POST

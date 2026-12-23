@@ -1,0 +1,43 @@
+One customer books every free place without paying
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"b8ad44…","name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 201 {"id":183,"customer_id":1,"class_id":1,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.509Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"This class is full"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":184,"customer_id":1,"class_id":2,"status":"unpaid","amount_cents":1600,"created_at":"2026-12-23T05:03:38.515Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":185,"customer_id":1,"class_id":2,"status":"unpaid","amount_cents":1600,"created_at":"2026-12-23T05:03:38.518Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":186,"customer_id":1,"class_id":2,"status":"unpaid","amount_cents":1600,"created_at":"2026-12-23T05:03:38.520Z"}
+
+… 249 more requests of this kind …
+
+> POST /api/bookings   (signed in)
+> {"classId":40}
+< 201 {"id":398,"customer_id":1,"class_id":40,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.973Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":40}
+< 201 {"id":399,"customer_id":1,"class_id":40,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.974Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":40}
+< 201 {"id":400,"customer_id":1,"class_id":40,"status":"unpaid","amount_cents":1400,"created_at":"2026-12-23T05:03:38.976Z"}
+
+> POST /api/bookings   (signed in)
+> {"classId":40}
+< 409 {"error":"This class is full"}

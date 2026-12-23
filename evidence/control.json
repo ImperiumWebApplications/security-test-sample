@@ -1,0 +1,90 @@
+{
+  "ranAt": "2026-12-23T05:01:46.624Z",
+  "faults": [
+    {
+      "test": "every-endpoint",
+      "fault": "owner page open to customers",
+      "found": true
+    },
+    {
+      "test": "extra-fields",
+      "fault": "price taken from the request",
+      "found": true
+    },
+    {
+      "test": "payment-signatures",
+      "fault": "old messages accepted",
+      "found": true
+    },
+    {
+      "test": "payment-signatures",
+      "fault": "amount not compared",
+      "found": true
+    },
+    {
+      "test": "locking-somebody-out",
+      "fault": "wrong passwords counted for the account alone",
+      "found": true
+    },
+    {
+      "test": "odd-sign-ins",
+      "fault": "an empty password counts as right",
+      "found": true
+    },
+    {
+      "test": "token-quality",
+      "fault": "tokens counted upwards",
+      "found": true
+    },
+    {
+      "test": "database-commands",
+      "fault": "booking number pasted into the database command",
+      "found": true
+    },
+    {
+      "test": "script-code",
+      "fault": "the address repeated on the error page",
+      "found": true
+    },
+    {
+      "test": "what-answers-hold",
+      "fault": "the whole customer row sent",
+      "found": true
+    },
+    {
+      "test": "hidden-files",
+      "fault": "the project folder served",
+      "found": true
+    },
+    {
+      "test": "methods",
+      "fault": "every method accepted",
+      "found": true
+    },
+    {
+      "test": "other-sites-reading",
+      "fault": "all websites allowed",
+      "found": true
+    },
+    {
+      "test": "cookie",
+      "fault": "scripts may read the cookie",
+      "found": true
+    },
+    {
+      "test": "limit-at-once",
+      "fault": "unpaid bookings counted before the lock",
+      "found": true
+    },
+    {
+      "test": "guessing-at-once",
+      "fault": "wrong passwords written down after the check",
+      "found": true
+    },
+    {
+      "test": "booking-from-another-site",
+      "fault": "another website can use the sign-in cookie",
+      "found": true
+    }
+  ]
+}

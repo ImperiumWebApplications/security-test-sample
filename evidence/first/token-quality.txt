@@ -1,0 +1,43 @@
+Can a session token be guessed? 150 of them compared
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"76fbe4…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"414d88…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"6e3fb1…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"3a44e7…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"458979…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"d7e36b…","name":"Maya Hart","role":"customer"}
+
+… 140 more requests of this kind …
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"263528…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"7c8b86…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"f739ed…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"876b74…","name":"Maya Hart","role":"customer"}

@@ -1,0 +1,7 @@
+Secret keys and source maps in the files the page downloads
+
+> GET /assets/index-ZQaRnHn2.js   (signed out)
+< 200 var e=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports);(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t…
+
+> GET /assets/index-tkjy_89W.css   (signed out)
+< 200 :root{--ink:#23302b;--soft:#66756e;--line:#dfe5df;--paper:#f7f8f4;--leaf:#2f6b4f;--warm:#b4532a}*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 Avenir Next,Segoe UI,system-ui,sans-serif}button{font:inherit;cursor:pointer}.bar{border-bottom:1px solid var(--line);background:#fff;align-items:center;gap:24px;padding:16px 32px;display:flex}.bar strong{font-s…

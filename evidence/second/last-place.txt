@@ -1,0 +1,43 @@
+Eight customers book the last place at the same moment
+
+> POST /api/sign-in   (signed out)
+> {"email":"lena.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Lena Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"tomas.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Tomas Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"priya.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Priya Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"jonas.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Jonas Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"ines.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Ines Keller","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"caleb.keller@example.com","password":"demo-pass-1"}
+< 200 {"name":"Caleb Keller","role":"customer"}
+
+… 6 more requests of this kind …
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"This class is full"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"This class is full"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"This class is full"}
+
+> POST /api/bookings   (signed in)
+> {"classId":1}
+< 409 {"error":"This class is full"}

@@ -1,0 +1,8 @@
+Are session tokens kept in readable form in the database?
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> GET /api/my-bookings   (somebody with a copy of the database)
+< 401 {"error":"Please sign in"}

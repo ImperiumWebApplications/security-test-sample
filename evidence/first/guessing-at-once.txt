@@ -1,0 +1,43 @@
+100 wrong passwords for one account, all at the same moment
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-0"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-1"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-2"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-3"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-4"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-5"}
+< 401 {"error":"Wrong email or password"}
+
+… 90 more requests of this kind …
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-96"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-97"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-98"}
+< 401 {"error":"Wrong email or password"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owen.hart@example.com","password":"guess-99"}
+< 401 {"error":"Wrong email or password"}

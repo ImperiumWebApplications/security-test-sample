@@ -1,0 +1,11 @@
+Protective headers, on the page and on personal data
+
+> GET /   (signed out)
+< 200 <!doctype html> <html lang="en"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1" /> <title>Demo Studio: book a class</title> <script type="module" crossorigin src="/assets/index-BlTCz6Rx.js"></script> <link rel="stylesheet" crossorigin href="/assets/index-tkjy_89W.css"> </head> <body> <div id="root"></div> </body> </html>
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"c15d92…","name":"Maya Hart","role":"customer"}
+
+> GET /api/my-bookings   (signed in)
+< 200 []

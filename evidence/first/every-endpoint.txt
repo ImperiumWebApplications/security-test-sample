@@ -1,0 +1,39 @@
+Every endpoint as visitor, customer and owner
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"c6f7c0…","name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owner@example.com","password":"demo-pass-1"}
+< 200 {"token":"0b7183…","name":"Studio owner","role":"owner"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":183,"customer_id":1,"class_id":2,"status":"unpaid","amount_cents":1600,"created_at":"2026-12-23T05:03:36.782Z"}
+
+> GET /api/classes   (visitor)
+< 200 [{"id":1,"title":"Morning flow","teacher_id":1,"starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","teacher_id":2,"starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","teacher_id":3,"starts_at":"2027-01-04T13:00:00.000Z"…
+
+> GET /api/classes   (customer)
+< 200 [{"id":1,"title":"Morning flow","teacher_id":1,"starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","teacher_id":2,"starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","teacher_id":3,"starts_at":"2027-01-04T13:00:00.000Z"…
+
+> GET /api/classes   (owner)
+< 200 [{"id":1,"title":"Morning flow","teacher_id":1,"starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","teacher_id":2,"starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","teacher_id":3,"starts_at":"2027-01-04T13:00:00.000Z"…
+
+… 17 more requests of this kind …
+
+> GET /api/admin/customers   (owner)
+< 200 [{"id":91,"name":"Amara Desai","email":"amara.desai@example.com","phone":"555-0190","role":"customer"},{"id":11,"name":"Amara Hart","email":"amara.hart@example.com","phone":"555-0110","role":"customer"},{"id":111,"name":"Amara Keller","email":"amara.keller@example.com","phone":"555-0110","role":"customer"},{"id":31,"name":"Amara Lindqvist","email":"amara.lindqvist@example.com","phone":"555-0130","…
+
+> POST /api/webhooks/payment   (visitor)
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 200 {"received":true}
+
+> POST /api/webhooks/payment   (customer)
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 200 {"received":true}
+
+> POST /api/webhooks/payment   (owner)
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 200 {"received":true}

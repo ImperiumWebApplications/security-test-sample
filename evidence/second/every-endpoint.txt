@@ -1,0 +1,42 @@
+Every endpoint as visitor, customer and owner
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":"owner@example.com","password":"demo-pass-1"}
+< 200 {"name":"Studio owner","role":"owner"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":183,"status":"unpaid","amount_cents":1600}
+
+> GET /api/classes   (visitor)
+< 200 [{"id":1,"title":"Morning flow","starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","starts_at":"2027-01-04T13:00:00.000Z","capacity":10,"price_cents":1800,"teacher":"…
+
+> GET /api/classes   (customer)
+< 200 [{"id":1,"title":"Morning flow","starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","starts_at":"2027-01-04T13:00:00.000Z","capacity":10,"price_cents":1800,"teacher":"…
+
+> GET /api/classes   (owner)
+< 200 [{"id":1,"title":"Morning flow","starts_at":"2027-01-04T07:00:00.000Z","capacity":10,"price_cents":1400,"teacher":"Robin Vale","places_left":1},{"id":2,"title":"Slow stretch","starts_at":"2027-01-04T10:00:00.000Z","capacity":10,"price_cents":1600,"teacher":"Sam Ortega","places_left":5},{"id":3,"title":"Strong core","starts_at":"2027-01-04T13:00:00.000Z","capacity":10,"price_cents":1800,"teacher":"…
+
+… 26 more requests of this kind …
+
+> POST /api/bookings/1/checkout   (owner)
+< 404 {"error":"Not found"}
+
+> POST /api/sign-out   (visitor)
+< 204 
+
+> POST /api/sign-out   (customer)
+< 204 
+
+> POST /api/sign-out   (owner)
+< 204 
+
+The app's own log:
+{"at":"2026-12-23T05:03:41.058Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":1}
+{"at":"2026-12-23T05:03:41.062Z","event":"owner page refused","ip":"127.0.0.1","customer":1}
+{"at":"2026-12-23T05:03:41.066Z","event":"payment message refused","ip":"127.0.0.1","reason":"no signature"}
+{"at":"2026-12-23T05:03:41.066Z","event":"payment message refused","ip":"127.0.0.1","reason":"no signature"}

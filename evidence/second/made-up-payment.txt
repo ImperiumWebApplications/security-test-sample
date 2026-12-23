@@ -1,0 +1,16 @@
+A made-up “paid” message, signed out
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":183,"status":"unpaid","amount_cents":1600}
+
+> POST /api/webhooks/payment   (signed out)
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 401 {"error":"Not from the payment provider"}
+
+The app's own log:
+{"at":"2026-12-23T05:03:41.180Z","event":"payment message refused","ip":"127.0.0.1","reason":"no signature"}

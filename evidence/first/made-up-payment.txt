@@ -1,0 +1,13 @@
+A made-up “paid” message, signed out
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"token":"19e4cd…","name":"Maya Hart","role":"customer"}
+
+> POST /api/bookings   (signed in)
+> {"classId":2}
+< 201 {"id":183,"customer_id":1,"class_id":2,"status":"unpaid","amount_cents":1600,"created_at":"2026-12-23T05:03:36.911Z"}
+
+> POST /api/webhooks/payment   (signed out)
+> {"event":"payment.succeeded","bookingId":183,"amount_cents":1600}
+< 200 {"received":true}

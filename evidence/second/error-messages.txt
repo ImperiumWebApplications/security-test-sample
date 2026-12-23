@@ -1,0 +1,45 @@
+What mistakes and broken requests give away
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> POST /api/sign-in   (signed out)
+> {"email":
+< 400 {"error":"Something went wrong. Reference: 4cd8472e"}
+
+> POST /api/sign-in   (signed out)
+< 401 {"error":"Wrong email or password"}
+
+> GET /api/bookings/abc   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/99999999999   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/%00   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/%E0%A4%A   (signed in)
+< 400 {"error":"Something went wrong. Reference: 8c9a622f"}
+
+> POST /api/bookings   (signed in)
+> {}
+< 400 {"error":"Choose a class first"}
+
+> POST /api/bookings   (signed in)
+> {"classId":[1]}
+< 201 {"id":183,"status":"unpaid","amount_cents":1400}
+
+> POST /api/bookings   (signed in)
+> {"classId":9999}
+< 404 {"error":"This class no longer exists"}
+
+> POST /api/webhooks/payment   (signed out)
+< 401 {"error":"Not from the payment provider"}
+
+The app's own log:
+{"at":"2026-12-23T05:03:42.026Z","event":"error","ip":"127.0.0.1","reference":"4cd8472e","message":"Unexpected end of JSON input"}
+{"at":"2026-12-23T05:03:42.056Z","event":"wrong password","ip":"127.0.0.1","customer":null}
+{"at":"2026-12-23T05:03:42.058Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":null}
+{"at":"2026-12-23T05:03:42.059Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":null}

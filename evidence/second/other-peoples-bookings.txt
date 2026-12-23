@@ -1,0 +1,40 @@
+Opening every booking that belongs to somebody else
+
+> POST /api/sign-in   (signed out)
+> {"email":"maya.hart@example.com","password":"demo-pass-1"}
+< 200 {"name":"Maya Hart","role":"customer"}
+
+> GET /api/bookings/1   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/2   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/3   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/4   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/5   (signed in)
+< 404 {"error":"Not found"}
+
+… 173 more requests of this kind …
+
+> GET /api/bookings/179   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/180   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/181   (signed in)
+< 404 {"error":"Not found"}
+
+> GET /api/bookings/182   (signed in)
+< 404 {"error":"Not found"}
+
+The app's own log:
+{"at":"2026-12-23T05:03:40.963Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":1}
+{"at":"2026-12-23T05:03:40.965Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":2}
+{"at":"2026-12-23T05:03:40.968Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":3}
+{"at":"2026-12-23T05:03:40.969Z","event":"booking refused","ip":"127.0.0.1","customer":1,"booking":4}
